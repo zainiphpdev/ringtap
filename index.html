@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ringtap: business phone, texts and AI call agents in your browser</title>
+  <meta name="description" content="Ringtap gives small teams US numbers, calls, texts, email campaigns and AI agents that answer and place calls, all from the browser. US calls from 2¢ a minute.">
+  <meta name="theme-color" content="#000000">
+  <link rel="canonical" href="https://zainiphpdev.github.io/ringtap/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ringtap: business phone, texts and AI call agents in your browser">
+  <meta property="og:description" content="US numbers, calls, texts, email and AI agents that answer and place calls. One browser tab for your whole team.">
+  <meta property="og:site_name" content="Ringtap">
+  <meta property="og:url" content="https://zainiphpdev.github.io/ringtap/">
+  <meta property="og:image" content="https://zainiphpdev.github.io/ringtap/assets/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("rt-theme"); } catch (e) {}
+      document.documentElement.dataset.theme = t === "light" ? "light" : "dark";
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+  <link rel="stylesheet" href="styles.css?v=3">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Ringtap", "url": "https://zainiphpdev.github.io/ringtap/", "logo": "https://zainiphpdev.github.io/ringtap/favicon.svg", "email": "zainiphpdev@gmail.com", "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "email": "zainiphpdev@gmail.com", "telephone": "+923329593441"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Ringtap", "applicationCategory": "BusinessApplication", "operatingSystem": "Web browser", "url": "https://zainiphpdev.github.io/ringtap/", "description": "Business phone, texting, email campaigns, a sales CRM and AI voice agents for small sales teams, in the browser.", "offers": {"@type": "AggregateOffer", "lowPrice": "10.00", "highPrice": "15.00", "priceCurrency": "USD", "offerCount": "3"}}</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type": "Question", "name": "Do I need a desk phone or an app?", "acceptedAnswer": {"@type": "Answer", "text": "No. Ringtap runs in your browser. A headset gives the best sound."}},
+      {"@type": "Question", "name": "Which numbers and rates do you offer?", "acceptedAnswer": {"@type": "Answer", "text": "Ringtap numbers and the rates on this page are for the US: calls from 2¢ a minute and texts at 1¢ each."}},
+      {"@type": "Question", "name": "Can a person take over a call from the AI agent?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Press Take over on a live call and Ringtap rings whoever on your team is free. The agent leaves the call when they accept."}}
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="nav" data-nav>
+    <div class="nav__bar">
+      <a class="nav__brand" href="#top" aria-label="Ringtap home">
+        <svg class="mark" viewBox="6 6 52 52" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M52.67 24.48 A22 22 0 1 1 39.52 11.33"/><path d="M20.72 36.10 A12 12 0 1 1 27.90 43.28"/></g><circle cx="32" cy="32" r="4.2" fill="var(--accent)"/></svg>
+        <span class="wordmark">ringtap</span>
+      </a>
+      <nav class="nav__links" aria-label="Main">
+        <a href="./features/">Features</a>
+        <a href="./features/ai-voice-agents/">AI agents</a>
+        <a href="./pricing/">Pricing</a>
+        <a href="#faq" data-nav-link="faq">FAQ</a>
+      </nav>
+      <div class="nav__actions">
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch to light theme">
+          <i class="ph ph-sun theme-icon theme-icon--sun" aria-hidden="true"></i>
+          <i class="ph ph-moon theme-icon theme-icon--moon" aria-hidden="true"></i>
+        </button>
+        <a class="nav__signin" href="#" data-app-path="/app/login">Sign in</a>
+        <a class="btn btn--sm" href="#" data-app-path="/app/register">Create your account</a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" data-menu-toggle>
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
+    <nav aria-label="Mobile">
+      <a href="./features/">Features</a>
+      <a href="./features/ai-voice-agents/">AI agents</a>
+      <a href="./pricing/">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="#" data-app-path="/app/login">Sign in</a>
+      <a class="btn" href="#" data-app-path="/app/register">Create your account</a>
+    </nav>
+  </div>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="container hero__inner">
+        <p class="badge hero__badge caption-1" data-hero-in><i class="ph ph-phone-call" aria-hidden="true"></i> US calls from 2¢ a minute</p>
+        <h1 class="heading-1 hero__title gradient-text" data-hero-in>The business phone<br> your whole team runs<br> from the browser</h1>
+        <p class="body-3 hero__sub" data-hero-in>Ringtap gives your team US numbers, calls, texts and email in one place. AI agents answer the phone, call your leads and hand the call to a person when it matters.</p>
+        <div class="hero__cta" data-hero-in>
+          <a class="btn btn--lg" href="#" data-app-path="/app/register">Create your account <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+        </div>
+        <p class="caption-2 hero__proof" data-hero-in>No desk phones or downloads. Top up a prepaid wallet and pay for what you use.</p>
+      </div>
+
+      <div class="container">
+        <div class="app-window" data-hero-demo data-hero-in aria-label="Ringtap showing a live AI call" role="img">
+          <div class="app-window__bar">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="caption-4 app-window__url">ringtap / Live calls</span>
+            <span class="live-pill caption-3"><i class="pulse-dot"></i><span data-live-count>2</span> live</span>
+          </div>
+          <div class="app-window__body">
+            <aside class="app-side" aria-hidden="true">
+              <span class="app-side__item"><i class="ph ph-phone"></i></span>
+              <span class="app-side__item is-active"><i class="ph ph-broadcast"></i></span>
+              <span class="app-side__item"><i class="ph ph-chat-circle-text"></i></span>
+              <span class="app-side__item"><i class="ph ph-tray"></i></span>
+              <span class="app-side__item"><i class="ph ph-users-three"></i></span>
+              <span class="app-side__item"><i class="ph ph-chart-bar"></i></span>
+            </aside>
+
+            <div class="call-panel">
+              <div class="call-head">
+                <span class="avatar avatar--lg">MR</span>
+                <div class="call-head__who">
+                  <p class="title-3">Maya Ross</p>
+                  <p class="caption-5 mono">+1 512 555 0148</p>
+                </div>
+                <div class="call-head__meta">
+                  <span class="chip chip--accent caption-3"><i class="ph ph-robot" aria-hidden="true"></i> AI agent Ava</span>
+                  <span class="caption-4 mono" data-call-timer>00:00</span>
+                </div>
+              </div>
+
+              <div class="wave" aria-hidden="true" data-wave>
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              </div>
+
+              <ol class="transcript" data-transcript></ol>
+
+              <div class="call-actions">
+                <span class="btn-ghost caption-3"><i class="ph ph-translate" aria-hidden="true"></i> Translate</span>
+                <span class="btn-ghost btn-ghost--accent caption-3" data-takeover><i class="ph ph-hand-grabbing" aria-hidden="true"></i> Take over</span>
+              </div>
+            </div>
+
+            <aside class="side-panel">
+              <div class="side-card">
+                <p class="caption-4 muted">Wallet</p>
+                <p class="heading-5 mono" data-wallet>$48.72</p>
+                <p class="caption-5 muted">AI voice 12¢ a minute</p>
+              </div>
+              <div class="side-card">
+                <p class="caption-4 muted">Team</p>
+                <ul class="team-list">
+                  <li><span class="avatar">DK</span><span class="body-6">Daniel</span><i class="status status--busy" title="On a call"></i></li>
+                  <li><span class="avatar">SA</span><span class="body-6">Sara</span><i class="status status--free" title="Available"></i></li>
+                  <li><span class="avatar">JL</span><span class="body-6">Jon</span><i class="status status--off" title="Offline"></i></li>
+                </ul>
+              </div>
+              <div class="side-card side-card--booked" data-booked>
+                <i class="ph ph-calendar-check" aria-hidden="true"></i>
+                <div>
+                  <p class="title-5">Viewing booked</p>
+                  <p class="caption-5 muted">Thu 3:30 PM, Daniel</p>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <p class="caption-2 built-on__label" data-reveal>Built on the services your calls and messages already trust</p>
+        <ul class="built-on" data-reveal>
+          <li>Telnyx</li><li>Twilio</li><li>SendGrid</li><li>Claude</li><li>OpenAI</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Timeline -->
+    <section class="section" id="timeline">
+      <div class="container split">
+        <div class="split__text" data-reveal>
+          <p class="eyebrow caption-1"><i class="ph ph-clock-counter-clockwise" aria-hidden="true"></i> Leads</p>
+          <h2 class="heading-2 balance">Every lead has one timeline</h2>
+          <p class="body-3 muted pretty">Calls, texts, emails, notes and stage changes land on the lead's page as they happen. Anyone on the team can open it and see what was said last, then call, text or email from the same screen.</p>
+          <ul class="ticks">
+            <li class="body-6"><i class="ph ph-check" aria-hidden="true"></i>Leads arrive from CSV imports, signup forms, the API, or the first time an unknown number calls</li>
+            <li class="body-6"><i class="ph ph-check" aria-hidden="true"></i>Custom fields, lists and segments that update themselves</li>
+            <li class="body-6"><i class="ph ph-check" aria-hidden="true"></i>Opens and clicks show up next to the email that earned them</li>
+          </ul>
+        </div>
+        <div class="lead-card" data-reveal data-timeline aria-label="Example lead timeline" role="img">
+          <div class="lead-card__head">
+            <span class="avatar avatar--lg">MR</span>
+            <div>
+              <p class="title-2">Maya Ross</p>
+              <p class="caption-5 muted">Stage: Viewing booked</p>
+            </div>
+            <span class="chip caption-3">Web form</span>
+          </div>
+          <ol class="tl">
+            <li class="tl__item"><span class="tl__icon"><i class="ph ph-user-plus"></i></span><div><p class="body-5">Signed up on the Pine Street form</p><p class="caption-5 muted">Mon 9:14 AM</p></div></li>
+            <li class="tl__item"><span class="tl__icon"><i class="ph ph-envelope-simple"></i></span><div><p class="body-5">Welcome email opened, link clicked</p><p class="caption-5 muted">Mon 9:20 AM</p></div></li>
+            <li class="tl__item"><span class="tl__icon tl__icon--accent"><i class="ph ph-robot"></i></span><div><p class="body-5">AI call, 3 min 12 s, viewing booked</p><p class="caption-5 muted">Tue 11:02 AM</p></div></li>
+            <li class="tl__item"><span class="tl__icon"><i class="ph ph-chat-circle-text"></i></span><div><p class="body-5">Text reminder sent for Thursday</p><p class="caption-5 muted">Wed 6:00 PM</p></div></li>
+            <li class="tl__item"><span class="tl__icon"><i class="ph ph-note-pencil"></i></span><div><p class="body-5">Daniel: wants a garden, budget is flexible</p><p class="caption-5 muted">Thu 4:41 PM</p></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI agents -->
+    <section class="section section--alt" id="agents">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow caption-1"><i class="ph ph-robot" aria-hidden="true"></i> AI agents</p>
+          <h2 class="heading-2 balance">AI agents that pick up the phone</h2>
+          <p class="body-3 muted pretty">Give an agent a voice, your documents and a goal. It works on your numbers, inside your workspace, and every word it says lands on the lead's timeline.</p>
+          <a class="link body-5" href="./features/ai-voice-agents/">Everything AI agents can do</a>
+        </div>
+
+        <div class="story" data-story>
+          <div class="story__steps">
+            <article class="story__step is-active" data-step="0">
+              <span class="story__num caption-3 mono">01</span>
+              <h3 class="heading-4">Answers inbound calls</h3>
+              <p class="body-3 muted pretty">Point a number at an agent. It greets the caller, looks up the lead, answers from your knowledge base and books a time on your calendar.</p>
+            </article>
+            <article class="story__step" data-step="1">
+              <span class="story__num caption-3 mono">02</span>
+              <h3 class="heading-4">Calls your leads from a queue</h3>
+              <p class="body-3 muted pretty">Add an AI call step to an automation. Ringtap queues the calls, keeps to your limit on calls at once, leaves a voicemail if you want one, and branches on how each call ended.</p>
+            </article>
+            <article class="story__step" data-step="2">
+              <span class="story__num caption-3 mono">03</span>
+              <h3 class="heading-4">Hands the call to a person</h3>
+              <p class="body-3 muted pretty">Press Take over on a live call. Ringtap rings whoever on your team is free, and the agent leaves the call when they accept.</p>
+            </article>
+            <article class="story__step" data-step="3">
+              <span class="story__num caption-3 mono">04</span>
+              <h3 class="heading-4">Lets supervisors read along</h3>
+              <p class="body-3 muted pretty">Watch every live AI call with its transcript, and translate it into 16 languages while the caller is still talking. The caller hears no change.</p>
+            </article>
+          </div>
+
+          <div class="story__visual" aria-hidden="true">
+            <div class="stage">
+              <!-- 0: inbound -->
+              <div class="stage__panel is-active" data-panel="0">
+                <div class="ring-call">
+                  <span class="ring-call__rings"><i></i><i></i><i></i></span>
+                  <span class="avatar avatar--xl">JP</span>
+                </div>
+                <p class="title-2 center">Incoming call</p>
+                <p class="caption-5 mono muted center">+1 737 555 0192 to Main line</p>
+                <div class="steps-mini">
+                  <span class="chip chip--accent caption-3"><i class="ph ph-robot"></i> Ava answered</span>
+                  <span class="chip caption-3"><i class="ph ph-magnifying-glass"></i> Found lead</span>
+                  <span class="chip caption-3"><i class="ph ph-books"></i> Checked knowledge</span>
+                  <span class="chip chip--good caption-3"><i class="ph ph-calendar-check"></i> Booked Fri 11:00</span>
+                </div>
+              </div>
+              <!-- 1: queue -->
+              <div class="stage__panel" data-panel="1">
+                <p class="caption-4 muted">Automation: New buyer follow up</p>
+                <div class="flow">
+                  <span class="flow__node"><i class="ph ph-list-plus"></i><span class="caption-1">Lead joins list</span></span>
+                  <span class="flow__wire"><i></i></span>
+                  <span class="flow__node"><i class="ph ph-envelope-simple"></i><span class="caption-1">Email</span></span>
+                  <span class="flow__wire"><i></i></span>
+                  <span class="flow__node flow__node--accent"><i class="ph ph-phone-outgoing"></i><span class="caption-1">AI call</span></span>
+                  <span class="flow__wire"><i></i></span>
+                  <div class="flow__branch">
+                    <span class="chip chip--good caption-3">Booked: stop</span>
+                    <span class="chip caption-3">Voicemail: email again</span>
+                    <span class="chip caption-3">No answer: retry</span>
+                  </div>
+                </div>
+                <div class="queue">
+                  <p class="caption-4 muted">Call queue, 3 at once</p>
+                  <div class="queue__row"><span class="queue__dot queue__dot--live"></span><span class="body-6">Leo Martins</span><span class="caption-5 muted">In call</span></div>
+                  <div class="queue__row"><span class="queue__dot queue__dot--live"></span><span class="body-6">Priya Shah</span><span class="caption-5 muted">In call</span></div>
+                  <div class="queue__row"><span class="queue__dot queue__dot--ring"></span><span class="body-6">Omar Haddad</span><span class="caption-5 muted">Ringing</span></div>
+                  <div class="queue__row"><span class="queue__dot"></span><span class="body-6">Grace Kim</span><span class="caption-5 muted">Queued</span></div>
+                </div>
+              </div>
+              <!-- 2: take over -->
+              <div class="stage__panel" data-panel="2">
+                <div class="handoff">
+                  <div class="handoff__side"><span class="avatar avatar--lg avatar--accent"><i class="ph ph-robot"></i></span><span class="caption-1">Ava</span></div>
+                  <div class="handoff__wire"><i></i></div>
+                  <div class="handoff__side"><span class="avatar avatar--lg">SA</span><span class="caption-1">Sara</span></div>
+                </div>
+                <div class="toast">
+                  <i class="ph ph-phone-incoming"></i>
+                  <div><p class="title-4">Take over Maya Ross</p><p class="caption-5 muted">Requested by Daniel, 24 s left</p></div>
+                  <span class="btn btn--xs">Accept</span>
+                </div>
+                <p class="caption-5 muted center">Skips anyone offline or already on a call</p>
+              </div>
+              <!-- 3: read along -->
+              <div class="stage__panel" data-panel="3">
+                <div class="translate">
+                  <div class="translate__head"><span class="caption-4 muted">Live transcript</span><span class="chip caption-3"><i class="ph ph-translate"></i> Spanish</span></div>
+                  <p class="body-6"><b>Caller:</b> Quiero ver la casa este fin de semana.</p>
+                  <p class="body-6 accent-text">I'd like to see the house this weekend.</p>
+                  <p class="body-6"><b>Ava:</b> Tengo el sábado a las diez. ¿Le sirve?</p>
+                  <p class="body-6 accent-text">I have Saturday at ten. Does that work?</p>
+                </div>
+                <div class="board-mini">
+                  <div><p class="caption-4 muted">Live now</p><p class="heading-5 mono">4</p></div>
+                  <div><p class="caption-4 muted">Calls today</p><p class="heading-5 mono">37</p></div>
+                  <div><p class="caption-4 muted">Talk time</p><p class="heading-5 mono">2h 41m</p></div>
+                </div>
+              </div>
+            </div>
+            <div class="story__progress"><i data-story-bar></i></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tagline reveal -->
+    <section class="section tagline" aria-label="Why Ringtap">
+      <div class="container">
+        <p class="heading-2 tagline__text" data-tagline>Your team stops switching between a phone, an inbox and a spreadsheet. Every conversation with a lead lives in Ringtap, and the AI takes the calls nobody has time for.</p>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow caption-1"><i class="ph ph-squares-four" aria-hidden="true"></i> Features</p>
+          <h2 class="heading-2 balance">Everything a small sales team uses in a day</h2>
+          <p class="body-3 muted pretty">Calling, texting, email and reporting share the same leads, the same team and the same wallet.</p>
+        </div>
+
+        <div class="bento">
+          <article class="card card--phone" data-reveal data-live>
+            <div class="card__visual" aria-hidden="true">
+              <div class="dialer">
+                <p class="dialer__number mono heading-5" data-dial>+1 </p>
+                <div class="dialer__pad">
+                  <i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>*</i><i>0</i><i>#</i>
+                </div>
+                <span class="dialer__call"><i class="ph ph-phone"></i></span>
+              </div>
+            </div>
+            <h3 class="heading-6">Phone in the browser</h3>
+            <p class="body-6 muted">Pick a US number and call from any tab. Every call is logged with who answered and how long it lasted.</p>
+            <a class="card__more caption-1" href="./features/business-phone/">Read more <span class="sr-only">about phone in the browser</span><i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+          </article>
+
+          <article class="card card--sms" data-reveal data-live>
+            <div class="card__visual" aria-hidden="true">
+              <div class="chat" data-chat>
+                <p class="bubble bubble--in body-6">Is the Pine Street house still open Thursday?</p>
+                <p class="bubble bubble--out body-6">Yes, 3:30 is booked for you. See you there.</p>
+                <p class="bubble bubble--in body-6">Perfect, thanks</p>
+              </div>
+            </div>
+            <h3 class="heading-6">Two way texting</h3>
+            <p class="body-6 muted">Texts on your numbers show up for the whole team the moment they arrive.</p>
+            <a class="card__more caption-1" href="./features/business-texting/">Read more <span class="sr-only">about two way texting</span><i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+          </article>
+
+          <article class="card card--inbox" data-reveal data-live>
+            <div class="card__visual" aria-hidden="true">
+              <ul class="inbox">
+                <li class="is-unread"><span class="avatar">GK</span><div><p class="body-5">Grace Kim</p><p class="caption-5 muted">Re: Floor plans for unit 4</p></div><span class="caption-5 muted">2m</span></li>
+                <li><span class="avatar">LM</span><div><p class="body-5">Leo Martins</p><p class="caption-5 muted">Re: Offer paperwork</p></div><span class="caption-5 muted">1h</span></li>
+                <li><span class="avatar">PS</span><div><p class="body-5">Priya Shah</p><p class="caption-5 muted">Re: Viewing on Saturday</p></div><span class="caption-5 muted">3h</span></li>
+              </ul>
+            </div>
+            <h3 class="heading-6">Shared inbox</h3>
+            <p class="body-6 muted">Every email to and from a lead in one thread. Assign it, reply from your own domain, mark it done.</p>
+            <a class="card__more caption-1" href="./features/email-marketing/">Read more <span class="sr-only">about shared inbox</span><i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+          </article>
+
+          <article class="card card--ab" data-reveal data-live>
+            <div class="card__visual" aria-hidden="true">
+              <div class="ab">
+                <div class="ab__row"><span class="caption-1">A: New listings near you</span><span class="ab__bar"><i style="--w:.38"></i></span><span class="caption-4 mono">21.4%</span></div>
+                <div class="ab__row is-winner"><span class="caption-1">B: 3 homes under $450k</span><span class="ab__bar"><i style="--w:.62"></i></span><span class="caption-4 mono">34.9%</span></div>
+                <span class="chip chip--good caption-3 ab__badge"><i class="ph ph-trophy"></i> B goes to everyone else</span>
+              </div>
+            </div>
+            <h3 class="heading-6">Campaigns with A/B tests</h3>
+            <p class="body-6 muted">Build emails from blocks, test up to six subject lines on a sample, and send the winner to the rest.</p>
+            <a class="card__more caption-1" href="./features/email-marketing/">Read more <span class="sr-only">about campaigns with a/b tests</span><i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+          </article>
+
+          <article class="card card--flow" data-reveal data-live>
+            <div class="card__visual" aria-hidden="true">
+              <div class="mini-flow">
+                <span class="mini-flow__node"><i class="ph ph-envelope-simple"></i></span>
+                <span class="mini-flow__wire"><i></i></span>
+                <span class="mini-flow__node"><i class="ph ph-hourglass-medium"></i></span>
+                <span class="mini-flow__wire"><i></i></span>
+                <span class="mini-flow__node mini-flow__node--accent"><i class="ph ph-phone-outgoing"></i></span>
+                <span class="mini-flow__wire"><i></i></span>
+                <span class="mini-flow__node"><i class="ph ph-git-branch"></i></span>
+              </div>
+            </div>
+            <h3 class="heading-6">Automations</h3>
+            <p class="body-6 muted">Drips that email and place AI calls. A lead leaves when they reply, unsubscribe or bounce.</p>
+            <a class="card__more caption-1" href="./features/email-marketing/">Read more <span class="sr-only">about automations</span><i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+          </article>
+
+          <article class="card card--chart" data-reveal data-live>
+            <div class="card__visual" aria-hidden="true">
+              <div class="bars">
+                <i style="--h:.42"></i><i style="--h:.58"></i><i style="--h:.51"></i><i style="--h:.77"></i><i style="--h:.69"></i><i style="--h:.93"></i><i style="--h:.84"></i>
+              </div>
+              <div class="bars__axis caption-5 muted"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+            </div>
+            <h3 class="heading-6">Analytics</h3>
+            <p class="body-6 muted">Calls by hour, campaign opens, pipeline and spend, in your own time zone. Every chart exports to CSV.</p>
+            <a class="card__more caption-1" href="./features/sales-crm/">Read more <span class="sr-only">about analytics</span><i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+          </article>
+        </div>
+
+        <ul class="mini-grid">
+          <li class="mini" data-reveal><i class="ph ph-pencil-line" aria-hidden="true"></i><h3 class="title-3">AI email agent</h3><p class="body-6 muted">Drafts replies from your documents and website, ready for you to send.</p></li>
+          <li class="mini" data-reveal><i class="ph ph-calendar-dots" aria-hidden="true"></i><h3 class="title-3">Booking and reminders</h3><p class="body-6 muted">Agents book times on your calendar and leads get text reminders.</p></li>
+          <li class="mini" data-reveal><i class="ph ph-users-three" aria-hidden="true"></i><h3 class="title-3">Ring groups</h3><p class="body-6 muted">Ring your team one at a time, skip anyone busy, then go to voicemail.</p></li>
+          <li class="mini" data-reveal><i class="ph ph-presentation-chart" aria-hidden="true"></i><h3 class="title-3">Team board</h3><p class="body-6 muted">Who is online, who is on a call, and each person's calls and talk time today.</p></li>
+          <li class="mini" data-reveal><i class="ph ph-cursor-click" aria-hidden="true"></i><h3 class="title-3">Forms and API</h3><p class="body-6 muted">Embed a signup form with double opt in, or send leads from your site with an API key.</p></li>
+          <li class="mini" data-reveal><i class="ph ph-shield-check" aria-hidden="true"></i><h3 class="title-3">Deliverability checks</h3><p class="body-6 muted">SPF, DKIM and DMARC checks with fixes. Campaigns pause if bounces climb.</p></li>
+          <li class="mini" data-reveal><i class="ph ph-identification-card" aria-hidden="true"></i><h3 class="title-3">US texting registration</h3><p class="body-6 muted">Prepare your 10DLC brand and campaign with checks for the reasons carriers reject.</p></li>
+          <li class="mini" data-reveal><i class="ph ph-lock-key" aria-hidden="true"></i><h3 class="title-3">Roles and Google sign in</h3><p class="body-6 muted">Owners, admins, supervisors and agents each see what their role allows.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section section--alt" id="how">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow caption-1"><i class="ph ph-path" aria-hidden="true"></i> How it works</p>
+          <h2 class="heading-2 balance">Your team can be on the phone today</h2>
+        </div>
+        <ol class="how">
+          <li class="how__step" data-reveal>
+            <span class="how__num heading-5 mono">1</span>
+            <h3 class="heading-6">Create your account</h3>
+            <p class="body-6 muted">Sign up with your work email. We check each new workspace before it goes live.</p>
+          </li>
+          <li class="how__step" data-reveal>
+            <span class="how__num heading-5 mono">2</span>
+            <h3 class="heading-6">Pick a number and top up</h3>
+            <p class="body-6 muted">Choose a US number and add credit to your wallet. Calls, texts, email and AI draw from it.</p>
+          </li>
+          <li class="how__step" data-reveal>
+            <span class="how__num heading-5 mono">3</span>
+            <h3 class="heading-6">Invite your team and add an agent</h3>
+            <p class="body-6 muted">Add teammates with their roles, then give an AI agent a voice, your documents and a number.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow caption-1"><i class="ph ph-wallet" aria-hidden="true"></i> Pricing</p>
+          <h2 class="heading-2 balance">Pay per seat, then for what you use</h2>
+          <p class="body-3 muted pretty">Prices in US dollars, billed monthly. Usage comes out of a prepaid wallet. <a class="link" href="./pricing/">See a worked example</a></p>
+        </div>
+
+        <div class="plans">
+          <article class="plan" data-reveal>
+            <h3 class="title-1">Personal</h3>
+            <p class="plan__price"><span class="heading-2" data-count="10">$10</span><span class="body-6 muted">a month</span></p>
+            <p class="body-6 muted">For one person who wants a business number in the browser.</p>
+            <ul class="ticks">
+              <li class="body-6"><i class="ph ph-check" aria-hidden="true"></i>One seat</li>
+              <li class="body-6"><i class="ph ph-check" aria-hidden="true"></i>Calls, email and leads</li>
+              <li class="body-6"><i class="ph ph-check" aria-hidden="true"></i>AI agents, paid by use</li>
+            </ul>
+            <a class="btn btn--outline" href="#" data-app-path="/app/register">Create your account</a>
+          </article>
+          <article class="plan" data-reveal>
+            <h3 class="title-1">Dialer</h3>
+            <p class="plan__price"><span class="heading-2" data-count="10">$10</span><span class="body-6 muted">per seat a month</span></p>
+            <p class="body-6 muted">For teams that live on the phone.</p>
+            <ul class="ticks">
+              <li class="body-6"><i class="ph ph-check" aria-hidden="true"></i>A seat for each teammate</li>
+              <li class="body-6"><i class="ph ph-check" aria-hidden="true"></i>Calls, email and leads</li>
+              <li class="body-6"><i class="ph ph-check" aria-hidden="true"></i>AI agents, paid by use</li>
+            </ul>
+            <a class="btn btn--outline" href="#" data-app-path="/app/register">Create your account</a>
+          </article>
+          <article class="plan plan--featured" data-reveal>
+            <span class="chip chip--accent caption-3 plan__tag">Calls and texts</span>
+            <h3 class="title-1">Dialer + SMS</h3>
+            <p class="plan__price"><span class="heading-2" data-count="15">$15</span><span class="body-6 muted">per seat a month</span></p>
+            <p class="body-6 muted">For teams that call and text their leads.</p>
+            <ul class="ticks">
+              <li class="body-6"><i class="ph ph-check" aria-hidden="true"></i>Everything in Dialer</li>
+              <li class="body-6"><i class="ph ph-check" aria-hidden="true"></i>Two way texting on your numbers</li>
+              <li class="body-6"><i class="ph ph-check" aria-hidden="true"></i>Text reminders for bookings</li>
+            </ul>
+            <a class="btn" href="#" data-app-path="/app/register">Create your account</a>
+          </article>
+        </div>
+
+        <div class="rates" data-reveal>
+          <h3 class="title-2">Usage rates</h3>
+          <dl class="rates__grid">
+            <div><dt class="body-6 muted">US calls</dt><dd class="title-2">2¢ a minute</dd></div>
+            <div><dt class="body-6 muted">Texts</dt><dd class="title-2">1¢ each</dd></div>
+            <div><dt class="body-6 muted">One email</dt><dd class="title-2">1¢</dd></div>
+            <div><dt class="body-6 muted">Campaign email</dt><dd class="title-2">$1 per 1,000</dd></div>
+            <div><dt class="body-6 muted">AI voice</dt><dd class="title-2">12¢ a minute</dd></div>
+            <div><dt class="body-6 muted">AI drafts</dt><dd class="title-2">2¢ each</dd></div>
+          </dl>
+          <p class="rates__note body-6"><i class="ph ph-shield-check" aria-hidden="true"></i> You top up first, so a bill never surprises you. Paid usage stops when the wallet is empty, AI spend has a monthly cap you set, and failed campaign sends are refunded.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section--alt" id="faq">
+      <div class="container faq-wrap">
+        <div class="section-head section-head--left" data-reveal>
+          <p class="eyebrow caption-1"><i class="ph ph-question" aria-hidden="true"></i> FAQ</p>
+          <h2 class="heading-2 balance">Questions people ask first</h2>
+          <p class="body-3 muted pretty">Something else on your mind? Message us on <a class="link" href="https://wa.me/923329593441" rel="noopener">WhatsApp</a> or <a class="link" href="mailto:zainiphpdev@gmail.com">email</a>.</p>
+        </div>
+        <div class="faq" data-reveal>
+          <details>
+            <summary class="title-2">Do I need a desk phone or an app?<i class="ph ph-plus" aria-hidden="true"></i></summary>
+            <p class="body-3 muted">No. Ringtap runs in your browser. A headset gives the best sound.</p>
+          </details>
+          <details>
+            <summary class="title-2">Which numbers and rates do you offer?<i class="ph ph-plus" aria-hidden="true"></i></summary>
+            <p class="body-3 muted">Ringtap numbers and the rates on this page are for the US: calls from 2¢ a minute and texts at 1¢ each.</p>
+          </details>
+          <details>
+            <summary class="title-2">How does the wallet work?<i class="ph ph-plus" aria-hidden="true"></i></summary>
+            <p class="body-3 muted">You add credit, and calls, texts, email and AI use draw from it as they happen. When the balance runs out, paid usage stops until you top up. Campaign emails that fail to send are refunded.</p>
+          </details>
+          <details>
+            <summary class="title-2">What can an AI agent do on a call?<i class="ph ph-plus" aria-hidden="true"></i></summary>
+            <p class="body-3 muted">It can greet the caller, look up the lead, answer from the documents and websites you give it, book a time on your calendar, leave a voicemail and hand the call to a person.</p>
+          </details>
+          <details>
+            <summary class="title-2">Can a person take over a call from the AI?<i class="ph ph-plus" aria-hidden="true"></i></summary>
+            <p class="body-3 muted">Yes. Press Take over on a live call and Ringtap rings whoever on your team is free. The agent leaves the call when they accept.</p>
+          </details>
+          <details>
+            <summary class="title-2">Which AI models can I use?<i class="ph ph-plus" aria-hidden="true"></i></summary>
+            <p class="body-3 muted">Claude is the default. OpenAI, Groq and OpenRouter work too, and DeepSeek, Together and Fireworks work with your own key. Your admin picks the model for each agent.</p>
+          </details>
+          <details>
+            <summary class="title-2">Can I send email from my own domain?<i class="ph ph-plus" aria-hidden="true"></i></summary>
+            <p class="body-3 muted">Yes. Connect your own SMTP server or SendGrid account and verify the from address. Replies come back into the shared inbox through IMAP or SendGrid.</p>
+          </details>
+          <details>
+            <summary class="title-2">Can I bring my leads from another tool?<i class="ph ph-plus" aria-hidden="true"></i></summary>
+            <p class="body-3 muted">Yes. Import a CSV and map its columns, with a report of any rows that failed. You can also send leads from your own site through the API.</p>
+          </details>
+          <details>
+            <summary class="title-2">Do I need to register to text US numbers?<i class="ph ph-plus" aria-hidden="true"></i></summary>
+            <p class="body-3 muted">Yes, US carriers ask businesses to register for 10DLC. Ringtap has a form for your brand and campaign that flags the details carriers most often reject.</p>
+          </details>
+          <details>
+            <summary class="title-2">How is my data protected?<i class="ph ph-plus" aria-hidden="true"></i></summary>
+            <p class="body-3 muted">Email and provider credentials are encrypted at rest and never sent back to the browser. Each role sees only what it should, and any support access to your workspace is read only, time limited and logged.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="section cta">
+      <div class="container">
+        <div class="cta__box" data-reveal>
+          <svg class="cta__mark" viewBox="6 6 52 52" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M52.67 24.48 A22 22 0 1 1 39.52 11.33"/><path d="M20.72 36.10 A12 12 0 1 1 27.90 43.28"/></g><circle cx="32" cy="32" r="4.2" fill="var(--accent)"/></svg>
+          <h2 class="heading-2 balance">Start calling from your browser</h2>
+          <p class="body-3 muted pretty">US numbers, texts, email and AI agents for your whole team, from $10 a month.</p>
+          <a class="btn btn--lg" href="#" data-app-path="/app/register">Create your account <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+          <p class="caption-2 muted">No desk phones or downloads. Top up a prepaid wallet and pay for what you use.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__cols">
+        <div class="footer__brand">
+          <a class="nav__brand" href="./" aria-label="Ringtap home">
+            <svg class="mark" viewBox="6 6 52 52" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M52.67 24.48 A22 22 0 1 1 39.52 11.33"/><path d="M20.72 36.10 A12 12 0 1 1 27.90 43.28"/></g><circle cx="32" cy="32" r="4.2" fill="var(--accent)"/></svg>
+            <span class="wordmark">ringtap</span>
+          </a>
+          <p class="body-6 muted">Business phone, texting, email and AI voice agents for small sales teams, in the browser.</p>
+        </div>
+        <nav aria-label="Product">
+          <p class="title-4">Product</p>
+          <ul>
+          <li><a class="body-6" href="./features/">All features</a></li>
+          <li><a class="body-6" href="./features/ai-voice-agents/">AI voice agents</a></li>
+          <li><a class="body-6" href="./features/business-phone/">Business phone</a></li>
+          <li><a class="body-6" href="./features/business-texting/">Business texting</a></li>
+          <li><a class="body-6" href="./features/email-marketing/">Email marketing</a></li>
+          <li><a class="body-6" href="./features/sales-crm/">Sales CRM</a></li>
+          <li><a class="body-6" href="./pricing/">Pricing</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Contact">
+          <p class="title-4">Contact</p>
+          <ul>
+          <li><a class="body-6" href="mailto:zainiphpdev@gmail.com">Email us</a></li>
+          <li><a class="body-6" href="https://wa.me/923329593441" rel="noopener">WhatsApp</a></li>
+          <li><a class="body-6" href="#" data-app-path="/app/login">Sign in</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Legal">
+          <p class="title-4">Legal</p>
+          <ul>
+          <li><a class="body-6" href="./privacy.html">Privacy</a></li>
+          <li><a class="body-6" href="./terms.html">Terms</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="caption-5 muted footer__copy">© <span data-year>2026</span> Ringtap</p>
+    </div>
+  </footer>
+
+  <script src="config.js?v=3"></script>
+  <script src="main.js?v=3"></script>
+</body>
+</html>

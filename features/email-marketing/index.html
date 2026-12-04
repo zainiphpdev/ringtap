@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Email campaigns, automations and shared inbox | Ringtap</title>
+  <meta name="description" content="Send email campaigns from your own domain with A/B subject tests, run drip automations that also place AI calls, check SPF, DKIM and DMARC, and answer every reply from one shared inbox. $1 per 1,000 emails.">
+  <meta name="theme-color" content="#000000">
+  <link rel="canonical" href="https://zainiphpdev.github.io/ringtap/features/email-marketing/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ringtap">
+  <meta property="og:title" content="Email campaigns, automations and shared inbox | Ringtap">
+  <meta property="og:description" content="Send email campaigns from your own domain with A/B subject tests, run drip automations that also place AI calls, check SPF, DKIM and DMARC, and answer every reply from one shared inbox. $1 per 1,000 emails.">
+  <meta property="og:url" content="https://zainiphpdev.github.io/ringtap/features/email-marketing/">
+  <meta property="og:image" content="https://zainiphpdev.github.io/ringtap/assets/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <script>(function(){var t=null;try{t=localStorage.getItem("rt-theme")}catch(e){}document.documentElement.dataset.theme=t==="light"?"light":"dark"})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+  <link rel="stylesheet" href="../../styles.css?v=3">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://zainiphpdev.github.io/ringtap/"}, {"@type": "ListItem", "position": 2, "name": "Features", "item": "https://zainiphpdev.github.io/ringtap/features/"}, {"@type": "ListItem", "position": 3, "name": "Email marketing", "item": "https://zainiphpdev.github.io/ringtap/features/email-marketing/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need my own email service?", "acceptedAnswer": {"@type": "Answer", "text": "Ringtap sends through your own account: any SMTP server or a SendGrid key. Each from address is verified with a code before it can send, and credentials are encrypted at rest."}}, {"@type": "Question", "name": "How do replies come back into Ringtap?", "acceptedAnswer": {"@type": "Answer", "text": "Through IMAP, which checks your inbox every minute, or through SendGrid Inbound Parse. Either way the reply joins the right thread in the shared inbox."}}, {"@type": "Question", "name": "What happens if a campaign starts bouncing?", "acceptedAnswer": {"@type": "Answer", "text": "After 200 sends, a campaign pauses itself if bounces pass 5% or spam complaints pass 0.1%. The review step also warns about a missing DMARC record and blocks accounts above a 0.3% spam rate."}}, {"@type": "Question", "name": "Can AI help with email?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The AI email agent drafts replies from your documents and website for you to review, and the campaign builder can write text blocks with AI."}}, {"@type": "Question", "name": "How much does email cost?", "acceptedAnswer": {"@type": "Answer", "text": "Campaign email costs $1 per 1,000 messages, charged when sending starts, with anything that fails refunded. A one off email or reply costs 1¢."}}]}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="nav" data-nav>
+    <div class="nav__bar">
+      <a class="nav__brand" href="../../" aria-label="Ringtap home">
+        <svg class="mark" viewBox="6 6 52 52" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M52.67 24.48 A22 22 0 1 1 39.52 11.33"/><path d="M20.72 36.10 A12 12 0 1 1 27.90 43.28"/></g><circle cx="32" cy="32" r="4.2" fill="var(--accent)"/></svg>
+        <span class="wordmark">ringtap</span>
+      </a>
+      <nav class="nav__links" aria-label="Main">
+        <a href="../../features/" class="is-current" aria-current="page">Features</a>
+        <a href="../../features/ai-voice-agents/">AI agents</a>
+        <a href="../../pricing/">Pricing</a>
+        <a href="../../#faq">FAQ</a>
+      </nav>
+      <div class="nav__actions">
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch to light theme">
+          <i class="ph ph-sun theme-icon theme-icon--sun" aria-hidden="true"></i>
+          <i class="ph ph-moon theme-icon theme-icon--moon" aria-hidden="true"></i>
+        </button>
+        <a class="nav__signin" href="#" data-app-path="/app/login">Sign in</a>
+        <a class="btn btn--sm" href="#" data-app-path="/app/register">Create your account</a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" data-menu-toggle>
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
+    <nav aria-label="Mobile">
+      <a href="../../features/">Features</a>
+      <a href="../../features/ai-voice-agents/">AI agents</a>
+      <a href="../../pricing/">Pricing</a>
+      <a href="../../#faq">FAQ</a>
+      <a href="#" data-app-path="/app/login">Sign in</a>
+      <a class="btn" href="#" data-app-path="/app/register">Create your account</a>
+    </nav>
+  </div>
+  <main id="main">
+    <section class="page-hero">
+      <div class="container page-hero__inner">
+        <div data-hero-in><nav class="breadcrumb caption-2" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../../features/">Features</a></li><li aria-current="page">Email marketing</li></ol></nav></div>
+        <p class="eyebrow caption-1" data-hero-in><i class="ph ph-envelope-simple" aria-hidden="true"></i> Email marketing</p>
+        <h1 class="heading-1 gradient-text page-hero__title" data-hero-in>Email campaigns, automations and one shared inbox</h1>
+        <p class="hero__sub page-hero__sub" data-hero-in>Send from your own domain, test your subject lines, run drips that can also place AI calls, and answer every reply from one inbox your team shares.</p>
+        <div class="hero__cta" data-hero-in>
+          <a class="btn btn--lg" href="#" data-app-path="/app/register">Create your account <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+        </div>
+      </div>
+    </section>
+    <section class="section detail">
+      <div class="container split">
+        <div class="split__text" data-reveal>
+          <h2 class="heading-3 balance">Build a campaign in minutes</h2>
+          <p class="body-3 muted pretty">Pick your lists and segments, leave out anyone who should not get it, and design the email from blocks: headings, text, buttons, images, two columns, dividers and raw HTML. Merge tags fill in each lead's name, with a fallback when it is missing.</p>
+          <p class="body-3 muted pretty">Before anything sends, the review step lists blocking issues, shows the cost and lets you send a test. Then send now or schedule it. Reports show delivered, opened, clicked, unsubscribed and bounced, per link and per recipient, updating live.</p>
+        </div>
+        <ul class="spec" data-reveal>
+            <li class="spec__item"><span class="spec__icon"><i class="ph ph-squares-four" aria-hidden="true"></i></span><div><h3 class="title-3">Block builder</h3><p class="body-6 muted">Desktop and mobile preview.</p></div></li>
+            <li class="spec__item"><span class="spec__icon"><i class="ph ph-brackets-curly" aria-hidden="true"></i></span><div><h3 class="title-3">Merge tags</h3><p class="body-6 muted">Personal fields with fallbacks.</p></div></li>
+            <li class="spec__item"><span class="spec__icon"><i class="ph ph-list-magnifying-glass" aria-hidden="true"></i></span><div><h3 class="title-3">Review before sending</h3><p class="body-6 muted">Issues, cost and a test send.</p></div></li>
+            <li class="spec__item"><span class="spec__icon"><i class="ph ph-chart-line-up" aria-hidden="true"></i></span><div><h3 class="title-3">Live reports</h3><p class="body-6 muted">Per link and per recipient.</p></div></li>
+        </ul>
+      </div>
+    </section>
+    <section class="section detail detail--flip">
+      <div class="container split">
+        <div class="split__text" data-reveal>
+          <h2 class="heading-3 balance">Test subject lines on a sample first</h2>
+          <p class="body-3 muted pretty">Write up to six subject lines or designs. Ringtap sends them to a sample of 5 to 50 percent of the list, split evenly, then sends the winner by unique opens or clicks to everyone else. You can also pick the winner yourself.</p>
+        </div>
+        <ul class="spec" data-reveal>
+            <li class="spec__item"><span class="spec__icon"><i class="ph ph-flask" aria-hidden="true"></i></span><div><h3 class="title-3">Up to six variants</h3><p class="body-6 muted">Subject lines or whole designs.</p></div></li>
+            <li class="spec__item"><span class="spec__icon"><i class="ph ph-trophy" aria-hidden="true"></i></span><div><h3 class="title-3">Winner goes to the rest</h3><p class="body-6 muted">By opens or by clicks.</p></div></li>
+        </ul>
+      </div>
+    </section>
+    <section class="section detail">
+      <div class="container split">
+        <div class="split__text" data-reveal>
+          <h2 class="heading-3 balance">Automations that email and call</h2>
+          <p class="body-3 muted pretty">A drip starts when a lead joins a list, signs up on a form or is created. Each step can send an email, wait, place an AI call or branch on what happened, so a lead who books on the call stops getting follow ups.</p>
+          <p class="body-3 muted pretty">A lead leaves the automation when they reply, unsubscribe or bounce, or when they are removed from the trigger list. Leads who signed up with double opt in wait until they confirm.</p>
+        </div>
+        <ul class="spec" data-reveal>
+            <li class="spec__item"><span class="spec__icon"><i class="ph ph-flow-arrow" aria-hidden="true"></i></span><div><h3 class="title-3">Email, wait, call, branch</h3><p class="body-6 muted">Steps you can mix in any order.</p></div></li>
+            <li class="spec__item"><span class="spec__icon"><i class="ph ph-sign-out" aria-hidden="true"></i></span><div><h3 class="title-3">Stops on a reply</h3><p class="body-6 muted">Real replies end the drip, auto replies do not.</p></div></li>
+            <li class="spec__item"><span class="spec__icon"><i class="ph ph-envelope-open" aria-hidden="true"></i></span><div><h3 class="title-3">Double opt in</h3><p class="body-6 muted">Unconfirmed leads wait.</p></div></li>
+        </ul>
+      </div>
+    </section>
+    <section class="section detail detail--flip">
+      <div class="container split">
+        <div class="split__text" data-reveal>
+          <h2 class="heading-3 balance">Deliverability you can see</h2>
+          <p class="body-3 muted pretty">Settings checks SPF, DKIM and DMARC on your sending domain and tells you how to fix what is missing. It also shows your bounce and spam rates for the last 30 days.</p>
+          <p class="body-3 muted pretty">Every campaign carries an unsubscribe link and your postal address, with one click unsubscribe headers. Anyone who unsubscribes, bounces or reports spam is suppressed automatically, and a campaign pauses itself if bounces or complaints climb.</p>
+        </div>
+        <ul class="spec" data-reveal>
+            <li class="spec__item"><span class="spec__icon"><i class="ph ph-shield-check" aria-hidden="true"></i></span><div><h3 class="title-3">SPF, DKIM, DMARC</h3><p class="body-6 muted">Checks with fixes.</p></div></li>
+            <li class="spec__item"><span class="spec__icon"><i class="ph ph-hand" aria-hidden="true"></i></span><div><h3 class="title-3">Automatic suppression</h3><p class="body-6 muted">Unsubscribes, bounces and spam reports.</p></div></li>
+            <li class="spec__item"><span class="spec__icon"><i class="ph ph-pause-circle" aria-hidden="true"></i></span><div><h3 class="title-3">Self pausing campaigns</h3><p class="body-6 muted">When bounces or complaints climb.</p></div></li>
+        </ul>
+      </div>
+    </section>
+    <section class="section detail">
+      <div class="container split">
+        <div class="split__text" data-reveal>
+          <h2 class="heading-3 balance">One shared inbox for every reply</h2>
+          <p class="body-3 muted pretty">Every email to a lead and every reply from them lives in one thread, in the shared inbox and on the lead's timeline. Threads are assigned to the lead's owner automatically, and can be reassigned, marked done or unread, and answered.</p>
+          <p class="body-3 muted pretty">Incoming HTML is cleaned and shown with remote images blocked until you choose to show them. Out of office replies are flagged and bounce reports mark the original email as bounced.</p>
+        </div>
+        <ul class="spec" data-reveal>
+            <li class="spec__item"><span class="spec__icon"><i class="ph ph-tray" aria-hidden="true"></i></span><div><h3 class="title-3">Threads per lead</h3><p class="body-6 muted">Assigned to the lead's owner.</p></div></li>
+            <li class="spec__item"><span class="spec__icon"><i class="ph ph-image-broken" aria-hidden="true"></i></span><div><h3 class="title-3">Safe by default</h3><p class="body-6 muted">Remote images blocked until you allow them.</p></div></li>
+            <li class="spec__item"><span class="spec__icon"><i class="ph ph-robot" aria-hidden="true"></i></span><div><h3 class="title-3">AI drafted replies</h3><p class="body-6 muted">The email agent writes drafts for you to review.</p></div></li>
+        </ul>
+      </div>
+    </section>
+    <section class="section" id="faq">
+      <div class="container faq-wrap">
+        <div class="section-head section-head--left" data-reveal>
+          <p class="eyebrow caption-1"><i class="ph ph-question" aria-hidden="true"></i> FAQ</p>
+          <h2 class="heading-2 balance">Questions about email</h2>
+          <p class="body-3 muted pretty">Something else on your mind? Message us on <a class="link" href="https://wa.me/923329593441" rel="noopener">WhatsApp</a> or <a class="link" href="mailto:zainiphpdev@gmail.com">email</a>.</p>
+        </div>
+        <div class="faq" data-reveal>
+          <details>
+            <summary class="title-2">Do I need my own email service?<i class="ph ph-plus" aria-hidden="true"></i></summary>
+            <p class="body-3 muted">Ringtap sends through your own account: any SMTP server or a SendGrid key. Each from address is verified with a code before it can send, and credentials are encrypted at rest.</p>
+          </details>
+          <details>
+            <summary class="title-2">How do replies come back into Ringtap?<i class="ph ph-plus" aria-hidden="true"></i></summary>
+            <p class="body-3 muted">Through IMAP, which checks your inbox every minute, or through SendGrid Inbound Parse. Either way the reply joins the right thread in the shared inbox.</p>
+          </details>
+          <details>
+            <summary class="title-2">What happens if a campaign starts bouncing?<i class="ph ph-plus" aria-hidden="true"></i></summary>
+            <p class="body-3 muted">After 200 sends, a campaign pauses itself if bounces pass 5% or spam complaints pass 0.1%. The review step also warns about a missing DMARC record and blocks accounts above a 0.3% spam rate.</p>
+          </details>
+          <details>
+            <summary class="title-2">Can AI help with email?<i class="ph ph-plus" aria-hidden="true"></i></summary>
+            <p class="body-3 muted">Yes. The AI email agent drafts replies from your documents and website for you to review, and the campaign builder can write text blocks with AI.</p>
+          </details>
+          <details>
+            <summary class="title-2">How much does email cost?<i class="ph ph-plus" aria-hidden="true"></i></summary>
+            <p class="body-3 muted">Campaign email costs $1 per 1,000 messages, charged when sending starts, with anything that fails refunded. A one off email or reply costs 1¢.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <h2 class="heading-3 balance">Works with the rest of Ringtap</h2>
+          <p class="body-3 muted pretty">Every part shares the same leads, the same team and the same wallet.</p>
+        </div>
+        <ul class="mini-grid mini-grid--links">
+          <li data-reveal><a class="mini mini--link" href="../../features/ai-voice-agents/"><i class="ph ph-robot" aria-hidden="true"></i><h3 class="title-3">AI voice agents</h3><p class="body-6 muted">Agents that answer calls, call leads from a queue, book meetings and hand over to a person.</p><span class="mini__more caption-1">Read more <i class="ph ph-arrow-right" aria-hidden="true"></i></span></a></li>
+          <li data-reveal><a class="mini mini--link" href="../../features/business-phone/"><i class="ph ph-phone" aria-hidden="true"></i><h3 class="title-3">Business phone</h3><p class="body-6 muted">US numbers, browser calling, ring groups, live calls and a team board.</p><span class="mini__more caption-1">Read more <i class="ph ph-arrow-right" aria-hidden="true"></i></span></a></li>
+          <li data-reveal><a class="mini mini--link" href="../../features/business-texting/"><i class="ph ph-chat-circle-text" aria-hidden="true"></i><h3 class="title-3">Business texting</h3><p class="body-6 muted">Two way texts on your numbers, booking reminders and 10DLC registration.</p><span class="mini__more caption-1">Read more <i class="ph ph-arrow-right" aria-hidden="true"></i></span></a></li>
+          <li data-reveal><a class="mini mini--link" href="../../features/sales-crm/"><i class="ph ph-address-book" aria-hidden="true"></i><h3 class="title-3">Sales CRM</h3><p class="body-6 muted">Leads, one timeline per lead, forms, API, bookings and analytics.</p><span class="mini__more caption-1">Read more <i class="ph ph-arrow-right" aria-hidden="true"></i></span></a></li>
+        </ul>
+      </div>
+    </section>
+    <section class="section cta">
+      <div class="container">
+        <div class="cta__box" data-reveal>
+          <svg class="cta__mark" viewBox="6 6 52 52" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M52.67 24.48 A22 22 0 1 1 39.52 11.33"/><path d="M20.72 36.10 A12 12 0 1 1 27.90 43.28"/></g><circle cx="32" cy="32" r="4.2" fill="var(--accent)"/></svg>
+          <h2 class="heading-2 balance">Start calling from your browser</h2>
+          <p class="body-3 muted pretty">US numbers, texts, email and AI agents for your whole team, from $10 a month.</p>
+          <a class="btn btn--lg" href="#" data-app-path="/app/register">Create your account <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+          <p class="caption-2 muted">No desk phones or downloads. Top up a prepaid wallet and pay for what you use.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__cols">
+        <div class="footer__brand">
+          <a class="nav__brand" href="../../" aria-label="Ringtap home">
+            <svg class="mark" viewBox="6 6 52 52" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M52.67 24.48 A22 22 0 1 1 39.52 11.33"/><path d="M20.72 36.10 A12 12 0 1 1 27.90 43.28"/></g><circle cx="32" cy="32" r="4.2" fill="var(--accent)"/></svg>
+            <span class="wordmark">ringtap</span>
+          </a>
+          <p class="body-6 muted">Business phone, texting, email and AI voice agents for small sales teams, in the browser.</p>
+        </div>
+        <nav aria-label="Product">
+          <p class="title-4">Product</p>
+          <ul>
+          <li><a class="body-6" href="../../features/">All features</a></li>
+          <li><a class="body-6" href="../../features/ai-voice-agents/">AI voice agents</a></li>
+          <li><a class="body-6" href="../../features/business-phone/">Business phone</a></li>
+          <li><a class="body-6" href="../../features/business-texting/">Business texting</a></li>
+          <li><a class="body-6" href="../../features/email-marketing/">Email marketing</a></li>
+          <li><a class="body-6" href="../../features/sales-crm/">Sales CRM</a></li>
+          <li><a class="body-6" href="../../pricing/">Pricing</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Contact">
+          <p class="title-4">Contact</p>
+          <ul>
+          <li><a class="body-6" href="mailto:zainiphpdev@gmail.com">Email us</a></li>
+          <li><a class="body-6" href="https://wa.me/923329593441" rel="noopener">WhatsApp</a></li>
+          <li><a class="body-6" href="#" data-app-path="/app/login">Sign in</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Legal">
+          <p class="title-4">Legal</p>
+          <ul>
+          <li><a class="body-6" href="../../privacy.html">Privacy</a></li>
+          <li><a class="body-6" href="../../terms.html">Terms</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="caption-5 muted footer__copy">© <span data-year>2026</span> Ringtap</p>
+    </div>
+  </footer>
+
+  <script src="../../config.js?v=3"></script>
+  <script src="../../main.js?v=3"></script>
+</body>
+</html>
