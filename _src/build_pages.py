@@ -15,7 +15,9 @@ import re
 SITE = "https://zainiphpdev.github.io/ringtap"
 BASE_PATH = re.sub(r"^https?://[^/]+", "", SITE).rstrip("/") + "/"  # "/ringtap/" or "/"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-VERSION = "3"
+VERSION = "4"
+# The app address from config.js, so links work before main.js runs.
+APP_URL = re.search(r'"(https://[^"]+)"', (ROOT / "config.js").read_text(encoding="utf-8")).group(1)
 
 MARK = ('<svg class="mark" viewBox="6 6 52 52" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" '
         'stroke-linecap="round"><path d="M52.67 24.48 A22 22 0 1 1 39.52 11.33"/><path d="M20.72 36.10 A12 12 0 1 1 27.90 43.28"/>'
@@ -54,8 +56,8 @@ def nav(current: str) -> str:
           <i class="ph ph-sun theme-icon theme-icon--sun" aria-hidden="true"></i>
           <i class="ph ph-moon theme-icon theme-icon--moon" aria-hidden="true"></i>
         </button>
-        <a class="nav__signin" href="#" data-app-path="/app/login">Sign in</a>
-        <a class="btn btn--sm" href="#" data-app-path="/app/register">Create your account</a>
+        <a class="nav__signin" href="{APP_URL}/app/login" data-app-path="/app/login">Sign in</a>
+        <a class="btn btn--sm" href="{APP_URL}/app/register" data-app-path="/app/register">Create your account</a>
         <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" data-menu-toggle>
           <span></span><span></span>
         </button>
@@ -69,8 +71,8 @@ def nav(current: str) -> str:
       <a href="/features/ai-voice-agents/">AI agents</a>
       <a href="/pricing/">Pricing</a>
       <a href="/#faq">FAQ</a>
-      <a href="#" data-app-path="/app/login">Sign in</a>
-      <a class="btn" href="#" data-app-path="/app/register">Create your account</a>
+      <a href="{APP_URL}/app/login" data-app-path="/app/login">Sign in</a>
+      <a class="btn" href="{APP_URL}/app/register" data-app-path="/app/register">Create your account</a>
     </nav>
   </div>
 """
@@ -101,7 +103,7 @@ def footer() -> str:
           <ul>
           <li><a class="body-6" href="mailto:zainiphpdev@gmail.com">Email us</a></li>
           <li><a class="body-6" href="https://wa.me/923329593441" rel="noopener">WhatsApp</a></li>
-          <li><a class="body-6" href="#" data-app-path="/app/login">Sign in</a></li>
+          <li><a class="body-6" href="{APP_URL}/app/login" data-app-path="/app/login">Sign in</a></li>
           </ul>
         </nav>
         <nav aria-label="Legal">
@@ -138,11 +140,11 @@ def head(title, desc, path, schema) -> str:
   <meta property="og:image" content="{SITE}/assets/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <script>(function(){{var t=null;try{{t=localStorage.getItem("rt-theme")}}catch(e){{}}document.documentElement.dataset.theme=t==="light"?"light":"dark"}})();</script>
+  <script>(function(){{var t=null;try{{t=localStorage.getItem("rt-theme")}}catch(e){{}}var d=document.documentElement;d.classList.add("js");d.dataset.theme=t==="light"?"light":"dark"}})();</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
   <link rel="stylesheet" href="/styles.css?v={VERSION}">
 {ld}
 </head>
@@ -180,11 +182,10 @@ def page_hero(crumbs, icon, eyebrow, h1, sub):
     return f"""    <section class="page-hero">
       <div class="container page-hero__inner">
         <div data-hero-in>{breadcrumb_html(crumbs)}</div>
-        <p class="eyebrow caption-1" data-hero-in><i class="ph {icon}" aria-hidden="true"></i> {eyebrow}</p>
         <h1 class="heading-1 gradient-text page-hero__title" data-hero-in>{h1}</h1>
         <p class="hero__sub page-hero__sub" data-hero-in>{sub}</p>
         <div class="hero__cta" data-hero-in>
-          <a class="btn btn--lg" href="#" data-app-path="/app/register">Create your account <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+          <a class="btn btn--lg" href="{APP_URL}/app/register" data-app-path="/app/register">Create your account <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
         </div>
       </div>
     </section>
@@ -226,7 +227,6 @@ def faq_block(faqs, heading="Questions about this"):
     return f"""    <section class="section" id="faq">
       <div class="container faq-wrap">
         <div class="section-head section-head--left" data-reveal>
-          <p class="eyebrow caption-1"><i class="ph ph-question" aria-hidden="true"></i> FAQ</p>
           <h2 class="heading-2 balance">{heading}</h2>
           <p class="body-3 muted pretty">Something else on your mind? Message us on <a class="link" href="https://wa.me/923329593441" rel="noopener">WhatsApp</a> or <a class="link" href="mailto:zainiphpdev@gmail.com">email</a>.</p>
         </div>
@@ -265,7 +265,7 @@ CTA = """    <section class="section cta">
           <svg class="cta__mark" viewBox="6 6 52 52" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M52.67 24.48 A22 22 0 1 1 39.52 11.33"/><path d="M20.72 36.10 A12 12 0 1 1 27.90 43.28"/></g><circle cx="32" cy="32" r="4.2" fill="var(--accent)"/></svg>
           <h2 class="heading-2 balance">Start calling from your browser</h2>
           <p class="body-3 muted pretty">US numbers, texts, email and AI agents for your whole team, from $10 a month.</p>
-          <a class="btn btn--lg" href="#" data-app-path="/app/register">Create your account <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+          <a class="btn btn--lg" href="{APP_URL}/app/register" data-app-path="/app/register">Create your account <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
           <p class="caption-2 muted">No desk phones or downloads. Top up a prepaid wallet and pay for what you use.</p>
         </div>
       </div>
@@ -297,6 +297,7 @@ def write_page(path, title, desc, current, crumbs, body, faqs=None, extra_schema
     html = relativize(html, "../" * depth if depth else "./")
     out = ROOT / path.strip("/") / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
+    html = html.replace("{APP_URL}", APP_URL)  # bodies written as plain strings
     out.write_text(html, encoding="utf-8")
     print("wrote", out.relative_to(ROOT))
 
@@ -740,7 +741,7 @@ pricing_body = (
               <li class="body-6"><i class="ph ph-check" aria-hidden="true"></i>Calls, email and leads</li>
               <li class="body-6"><i class="ph ph-check" aria-hidden="true"></i>AI agents, paid by use</li>
             </ul>
-            <a class="btn btn--outline" href="#" data-app-path="/app/register">Create your account</a>
+            <a class="btn btn--outline" href="{APP_URL}/app/register" data-app-path="/app/register">Create your account</a>
           </article>
           <article class="plan" data-reveal>
             <h2 class="title-1">Dialer</h2>
@@ -751,7 +752,7 @@ pricing_body = (
               <li class="body-6"><i class="ph ph-check" aria-hidden="true"></i>Calls, email and leads</li>
               <li class="body-6"><i class="ph ph-check" aria-hidden="true"></i>AI agents, paid by use</li>
             </ul>
-            <a class="btn btn--outline" href="#" data-app-path="/app/register">Create your account</a>
+            <a class="btn btn--outline" href="{APP_URL}/app/register" data-app-path="/app/register">Create your account</a>
           </article>
           <article class="plan plan--featured" data-reveal>
             <span class="chip chip--accent caption-3 plan__tag">Calls and texts</span>
@@ -763,7 +764,7 @@ pricing_body = (
               <li class="body-6"><i class="ph ph-check" aria-hidden="true"></i>Two way texting on your numbers</li>
               <li class="body-6"><i class="ph ph-check" aria-hidden="true"></i>Text reminders for bookings</li>
             </ul>
-            <a class="btn" href="#" data-app-path="/app/register">Create your account</a>
+            <a class="btn" href="{APP_URL}/app/register" data-app-path="/app/register">Create your account</a>
           </article>
         </div>
 

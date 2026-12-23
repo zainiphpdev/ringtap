@@ -15,12 +15,12 @@
   <meta property="og:image" content="https://zainiphpdev.github.io/ringtap/assets/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
-  <script>(function(){var t=null;try{t=localStorage.getItem("rt-theme")}catch(e){}document.documentElement.dataset.theme=t==="light"?"light":"dark"})();</script>
+  <script>(function(){var t=null;try{t=localStorage.getItem("rt-theme")}catch(e){}var d=document.documentElement;d.classList.add("js");d.dataset.theme=t==="light"?"light":"dark"})();</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
-  <link rel="stylesheet" href="../../styles.css?v=3">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+  <link rel="stylesheet" href="../../styles.css?v=4">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://zainiphpdev.github.io/ringtap/"}, {"@type": "ListItem", "position": 2, "name": "Features", "item": "https://zainiphpdev.github.io/ringtap/features/"}, {"@type": "ListItem", "position": 3, "name": "AI voice agents", "item": "https://zainiphpdev.github.io/ringtap/features/ai-voice-agents/"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Will the AI agent call people who never agreed to hear from us?", "acceptedAnswer": {"@type": "Answer", "text": "No. Before Ringtap dials an outbound AI call it checks that the lead has given consent, is not on your do not call list, has not reached the attempt limit and is inside the agent's calling hours. If any check fails, the call is logged with the reason and never dialled."}}, {"@type": "Question", "name": "When does the agent place calls?", "acceptedAnswer": {"@type": "Answer", "text": "Inside the calling hours you set for each agent. The default is 9 AM to 8 PM, Monday to Saturday. A call that falls outside those hours waits for the next allowed time."}}, {"@type": "Question", "name": "Can a person join or take over an AI call?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Press Take over on the live call and Ringtap rings whoever on your team is free, skipping anyone offline or already on a call. When they accept, the agent leaves the call."}}, {"@type": "Question", "name": "What does an AI call cost?", "acceptedAnswer": {"@type": "Answer", "text": "AI voice time costs 12¢ a minute, paid from your prepaid wallet. You can set a monthly cap on AI spend for the workspace."}}, {"@type": "Question", "name": "Which AI models can the agent use?", "acceptedAnswer": {"@type": "Answer", "text": "Claude is the default. OpenAI, Groq and OpenRouter work with Ringtap's keys, and DeepSeek, Together and Fireworks work with a key your workspace saves. An admin picks the model for each agent."}}, {"@type": "Question", "name": "Where do the transcripts go?", "acceptedAnswer": {"@type": "Answer", "text": "Every AI call's transcript and outcome land on the lead's timeline, next to their texts, emails and other calls."}}]}</script>
 </head>
@@ -44,8 +44,8 @@
           <i class="ph ph-sun theme-icon theme-icon--sun" aria-hidden="true"></i>
           <i class="ph ph-moon theme-icon theme-icon--moon" aria-hidden="true"></i>
         </button>
-        <a class="nav__signin" href="#" data-app-path="/app/login">Sign in</a>
-        <a class="btn btn--sm" href="#" data-app-path="/app/register">Create your account</a>
+        <a class="nav__signin" href="https://brilliant-stainless-unglazed.ngrok-free.dev/app/login" data-app-path="/app/login">Sign in</a>
+        <a class="btn btn--sm" href="https://brilliant-stainless-unglazed.ngrok-free.dev/app/register" data-app-path="/app/register">Create your account</a>
         <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" data-menu-toggle>
           <span></span><span></span>
         </button>
@@ -59,19 +59,18 @@
       <a href="../../features/ai-voice-agents/">AI agents</a>
       <a href="../../pricing/">Pricing</a>
       <a href="../../#faq">FAQ</a>
-      <a href="#" data-app-path="/app/login">Sign in</a>
-      <a class="btn" href="#" data-app-path="/app/register">Create your account</a>
+      <a href="https://brilliant-stainless-unglazed.ngrok-free.dev/app/login" data-app-path="/app/login">Sign in</a>
+      <a class="btn" href="https://brilliant-stainless-unglazed.ngrok-free.dev/app/register" data-app-path="/app/register">Create your account</a>
     </nav>
   </div>
   <main id="main">
     <section class="page-hero">
       <div class="container page-hero__inner">
         <div data-hero-in><nav class="breadcrumb caption-2" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../../features/">Features</a></li><li aria-current="page">AI voice agents</li></ol></nav></div>
-        <p class="eyebrow caption-1" data-hero-in><i class="ph ph-robot" aria-hidden="true"></i> AI voice agents</p>
         <h1 class="heading-1 gradient-text page-hero__title" data-hero-in>AI voice agents that answer your phone and call your leads</h1>
         <p class="hero__sub page-hero__sub" data-hero-in>Give an agent a voice, your documents and a goal. It picks up calls on your Ringtap numbers, calls leads from your automations, books meetings and passes the call to a person when one is needed.</p>
         <div class="hero__cta" data-hero-in>
-          <a class="btn btn--lg" href="#" data-app-path="/app/register">Create your account <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+          <a class="btn btn--lg" href="https://brilliant-stainless-unglazed.ngrok-free.dev/app/register" data-app-path="/app/register">Create your account <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
         </div>
       </div>
     </section>
@@ -165,7 +164,6 @@
     <section class="section" id="faq">
       <div class="container faq-wrap">
         <div class="section-head section-head--left" data-reveal>
-          <p class="eyebrow caption-1"><i class="ph ph-question" aria-hidden="true"></i> FAQ</p>
           <h2 class="heading-2 balance">Questions about AI voice agents</h2>
           <p class="body-3 muted pretty">Something else on your mind? Message us on <a class="link" href="https://wa.me/923329593441" rel="noopener">WhatsApp</a> or <a class="link" href="mailto:zainiphpdev@gmail.com">email</a>.</p>
         </div>
@@ -217,7 +215,7 @@
           <svg class="cta__mark" viewBox="6 6 52 52" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M52.67 24.48 A22 22 0 1 1 39.52 11.33"/><path d="M20.72 36.10 A12 12 0 1 1 27.90 43.28"/></g><circle cx="32" cy="32" r="4.2" fill="var(--accent)"/></svg>
           <h2 class="heading-2 balance">Start calling from your browser</h2>
           <p class="body-3 muted pretty">US numbers, texts, email and AI agents for your whole team, from $10 a month.</p>
-          <a class="btn btn--lg" href="#" data-app-path="/app/register">Create your account <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+          <a class="btn btn--lg" href="https://brilliant-stainless-unglazed.ngrok-free.dev/app/register" data-app-path="/app/register">Create your account <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
           <p class="caption-2 muted">No desk phones or downloads. Top up a prepaid wallet and pay for what you use.</p>
         </div>
       </div>
@@ -251,7 +249,7 @@
           <ul>
           <li><a class="body-6" href="mailto:zainiphpdev@gmail.com">Email us</a></li>
           <li><a class="body-6" href="https://wa.me/923329593441" rel="noopener">WhatsApp</a></li>
-          <li><a class="body-6" href="#" data-app-path="/app/login">Sign in</a></li>
+          <li><a class="body-6" href="https://brilliant-stainless-unglazed.ngrok-free.dev/app/login" data-app-path="/app/login">Sign in</a></li>
           </ul>
         </nav>
         <nav aria-label="Legal">
@@ -266,7 +264,7 @@
     </div>
   </footer>
 
-  <script src="../../config.js?v=3"></script>
-  <script src="../../main.js?v=3"></script>
+  <script src="../../config.js?v=4"></script>
+  <script src="../../main.js?v=4"></script>
 </body>
 </html>

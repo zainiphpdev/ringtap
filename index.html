@@ -19,14 +19,15 @@
     (function () {
       var t = null;
       try { t = localStorage.getItem("rt-theme"); } catch (e) {}
+      document.documentElement.classList.add("js");
       document.documentElement.dataset.theme = t === "light" ? "light" : "dark";
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+  <link rel="stylesheet" href="styles.css?v=4">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Ringtap", "url": "https://zainiphpdev.github.io/ringtap/", "logo": "https://zainiphpdev.github.io/ringtap/favicon.svg", "email": "zainiphpdev@gmail.com", "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "email": "zainiphpdev@gmail.com", "telephone": "+923329593441"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Ringtap", "applicationCategory": "BusinessApplication", "operatingSystem": "Web browser", "url": "https://zainiphpdev.github.io/ringtap/", "description": "Business phone, texting, email campaigns, a sales CRM and AI voice agents for small sales teams, in the browser.", "offers": {"@type": "AggregateOffer", "lowPrice": "10.00", "highPrice": "15.00", "priceCurrency": "USD", "offerCount": "3"}}</script>
   <script type="application/ld+json">
@@ -61,8 +62,8 @@
           <i class="ph ph-sun theme-icon theme-icon--sun" aria-hidden="true"></i>
           <i class="ph ph-moon theme-icon theme-icon--moon" aria-hidden="true"></i>
         </button>
-        <a class="nav__signin" href="#" data-app-path="/app/login">Sign in</a>
-        <a class="btn btn--sm" href="#" data-app-path="/app/register">Create your account</a>
+        <a class="nav__signin" href="https://brilliant-stainless-unglazed.ngrok-free.dev/app/login" data-app-path="/app/login">Sign in</a>
+        <a class="btn btn--sm" href="https://brilliant-stainless-unglazed.ngrok-free.dev/app/register" data-app-path="/app/register">Create your account</a>
         <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" data-menu-toggle>
           <span></span><span></span>
         </button>
@@ -76,8 +77,8 @@
       <a href="./features/ai-voice-agents/">AI agents</a>
       <a href="./pricing/">Pricing</a>
       <a href="#faq">FAQ</a>
-      <a href="#" data-app-path="/app/login">Sign in</a>
-      <a class="btn" href="#" data-app-path="/app/register">Create your account</a>
+      <a href="https://brilliant-stainless-unglazed.ngrok-free.dev/app/login" data-app-path="/app/login">Sign in</a>
+      <a class="btn" href="https://brilliant-stainless-unglazed.ngrok-free.dev/app/register" data-app-path="/app/register">Create your account</a>
     </nav>
   </div>
 
@@ -85,13 +86,12 @@
     <!-- Hero -->
     <section class="hero" id="top">
       <div class="container hero__inner">
-        <p class="badge hero__badge caption-1" data-hero-in><i class="ph ph-phone-call" aria-hidden="true"></i> US calls from 2¢ a minute</p>
         <h1 class="heading-1 hero__title gradient-text" data-hero-in>The business phone<br> your whole team runs<br> from the browser</h1>
         <p class="body-3 hero__sub" data-hero-in>Ringtap gives your team US numbers, calls, texts and email in one place. AI agents answer the phone, call your leads and hand the call to a person when it matters.</p>
         <div class="hero__cta" data-hero-in>
-          <a class="btn btn--lg" href="#" data-app-path="/app/register">Create your account <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+          <a class="btn btn--lg" href="https://brilliant-stainless-unglazed.ngrok-free.dev/app/register" data-app-path="/app/register">Create your account <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
         </div>
-        <p class="caption-2 hero__proof" data-hero-in>No desk phones or downloads. Top up a prepaid wallet and pay for what you use.</p>
+        <p class="caption-2 hero__proof" data-hero-in><span class="hero__rate">US calls from 2¢ a minute.</span> No desk phones or downloads. Top up a prepaid wallet and pay for what you use.</p>
       </div>
 
       <div class="container">
@@ -174,7 +174,6 @@
     <section class="section" id="timeline">
       <div class="container split">
         <div class="split__text" data-reveal>
-          <p class="eyebrow caption-1"><i class="ph ph-clock-counter-clockwise" aria-hidden="true"></i> Leads</p>
           <h2 class="heading-2 balance">Every lead has one timeline</h2>
           <p class="body-3 muted pretty">Calls, texts, emails, notes and stage changes land on the lead's page as they happen. Anyone on the team can open it and see what was said last, then call, text or email from the same screen.</p>
           <ul class="ticks">
@@ -207,7 +206,6 @@
     <section class="section section--alt" id="agents">
       <div class="container">
         <div class="section-head" data-reveal>
-          <p class="eyebrow caption-1"><i class="ph ph-robot" aria-hidden="true"></i> AI agents</p>
           <h2 class="heading-2 balance">AI agents that pick up the phone</h2>
           <p class="body-3 muted pretty">Give an agent a voice, your documents and a goal. It works on your numbers, inside your workspace, and every word it says lands on the lead's timeline.</p>
           <a class="link body-5" href="./features/ai-voice-agents/">Everything AI agents can do</a>
@@ -216,22 +214,18 @@
         <div class="story" data-story>
           <div class="story__steps">
             <article class="story__step is-active" data-step="0">
-              <span class="story__num caption-3 mono">01</span>
               <h3 class="heading-4">Answers inbound calls</h3>
               <p class="body-3 muted pretty">Point a number at an agent. It greets the caller, looks up the lead, answers from your knowledge base and books a time on your calendar.</p>
             </article>
             <article class="story__step" data-step="1">
-              <span class="story__num caption-3 mono">02</span>
               <h3 class="heading-4">Calls your leads from a queue</h3>
               <p class="body-3 muted pretty">Add an AI call step to an automation. Ringtap queues the calls, keeps to your limit on calls at once, leaves a voicemail if you want one, and branches on how each call ended.</p>
             </article>
             <article class="story__step" data-step="2">
-              <span class="story__num caption-3 mono">03</span>
               <h3 class="heading-4">Hands the call to a person</h3>
               <p class="body-3 muted pretty">Press Take over on a live call. Ringtap rings whoever on your team is free, and the agent leaves the call when they accept.</p>
             </article>
             <article class="story__step" data-step="3">
-              <span class="story__num caption-3 mono">04</span>
               <h3 class="heading-4">Lets supervisors read along</h3>
               <p class="body-3 muted pretty">Watch every live AI call with its transcript, and translate it into 16 languages while the caller is still talking. The caller hears no change.</p>
             </article>
@@ -325,7 +319,6 @@
     <section class="section" id="features">
       <div class="container">
         <div class="section-head" data-reveal>
-          <p class="eyebrow caption-1"><i class="ph ph-squares-four" aria-hidden="true"></i> Features</p>
           <h2 class="heading-2 balance">Everything a small sales team uses in a day</h2>
           <p class="body-3 muted pretty">Calling, texting, email and reporting share the same leads, the same team and the same wallet.</p>
         </div>
@@ -432,7 +425,6 @@
     <section class="section section--alt" id="how">
       <div class="container">
         <div class="section-head" data-reveal>
-          <p class="eyebrow caption-1"><i class="ph ph-path" aria-hidden="true"></i> How it works</p>
           <h2 class="heading-2 balance">Your team can be on the phone today</h2>
         </div>
         <ol class="how">
@@ -459,7 +451,6 @@
     <section class="section" id="pricing">
       <div class="container">
         <div class="section-head" data-reveal>
-          <p class="eyebrow caption-1"><i class="ph ph-wallet" aria-hidden="true"></i> Pricing</p>
           <h2 class="heading-2 balance">Pay per seat, then for what you use</h2>
           <p class="body-3 muted pretty">Prices in US dollars, billed monthly. Usage comes out of a prepaid wallet. <a class="link" href="./pricing/">See a worked example</a></p>
         </div>
@@ -474,7 +465,7 @@
               <li class="body-6"><i class="ph ph-check" aria-hidden="true"></i>Calls, email and leads</li>
               <li class="body-6"><i class="ph ph-check" aria-hidden="true"></i>AI agents, paid by use</li>
             </ul>
-            <a class="btn btn--outline" href="#" data-app-path="/app/register">Create your account</a>
+            <a class="btn btn--outline" href="https://brilliant-stainless-unglazed.ngrok-free.dev/app/register" data-app-path="/app/register">Create your account</a>
           </article>
           <article class="plan" data-reveal>
             <h3 class="title-1">Dialer</h3>
@@ -485,7 +476,7 @@
               <li class="body-6"><i class="ph ph-check" aria-hidden="true"></i>Calls, email and leads</li>
               <li class="body-6"><i class="ph ph-check" aria-hidden="true"></i>AI agents, paid by use</li>
             </ul>
-            <a class="btn btn--outline" href="#" data-app-path="/app/register">Create your account</a>
+            <a class="btn btn--outline" href="https://brilliant-stainless-unglazed.ngrok-free.dev/app/register" data-app-path="/app/register">Create your account</a>
           </article>
           <article class="plan plan--featured" data-reveal>
             <span class="chip chip--accent caption-3 plan__tag">Calls and texts</span>
@@ -497,7 +488,7 @@
               <li class="body-6"><i class="ph ph-check" aria-hidden="true"></i>Two way texting on your numbers</li>
               <li class="body-6"><i class="ph ph-check" aria-hidden="true"></i>Text reminders for bookings</li>
             </ul>
-            <a class="btn" href="#" data-app-path="/app/register">Create your account</a>
+            <a class="btn" href="https://brilliant-stainless-unglazed.ngrok-free.dev/app/register" data-app-path="/app/register">Create your account</a>
           </article>
         </div>
 
@@ -520,7 +511,6 @@
     <section class="section section--alt" id="faq">
       <div class="container faq-wrap">
         <div class="section-head section-head--left" data-reveal>
-          <p class="eyebrow caption-1"><i class="ph ph-question" aria-hidden="true"></i> FAQ</p>
           <h2 class="heading-2 balance">Questions people ask first</h2>
           <p class="body-3 muted pretty">Something else on your mind? Message us on <a class="link" href="https://wa.me/923329593441" rel="noopener">WhatsApp</a> or <a class="link" href="mailto:zainiphpdev@gmail.com">email</a>.</p>
         </div>
@@ -576,7 +566,7 @@
           <svg class="cta__mark" viewBox="6 6 52 52" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M52.67 24.48 A22 22 0 1 1 39.52 11.33"/><path d="M20.72 36.10 A12 12 0 1 1 27.90 43.28"/></g><circle cx="32" cy="32" r="4.2" fill="var(--accent)"/></svg>
           <h2 class="heading-2 balance">Start calling from your browser</h2>
           <p class="body-3 muted pretty">US numbers, texts, email and AI agents for your whole team, from $10 a month.</p>
-          <a class="btn btn--lg" href="#" data-app-path="/app/register">Create your account <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+          <a class="btn btn--lg" href="https://brilliant-stainless-unglazed.ngrok-free.dev/app/register" data-app-path="/app/register">Create your account <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
           <p class="caption-2 muted">No desk phones or downloads. Top up a prepaid wallet and pay for what you use.</p>
         </div>
       </div>
@@ -610,7 +600,7 @@
           <ul>
           <li><a class="body-6" href="mailto:zainiphpdev@gmail.com">Email us</a></li>
           <li><a class="body-6" href="https://wa.me/923329593441" rel="noopener">WhatsApp</a></li>
-          <li><a class="body-6" href="#" data-app-path="/app/login">Sign in</a></li>
+          <li><a class="body-6" href="https://brilliant-stainless-unglazed.ngrok-free.dev/app/login" data-app-path="/app/login">Sign in</a></li>
           </ul>
         </nav>
         <nav aria-label="Legal">
@@ -625,7 +615,7 @@
     </div>
   </footer>
 
-  <script src="config.js?v=3"></script>
-  <script src="main.js?v=3"></script>
+  <script src="config.js?v=4"></script>
+  <script src="main.js?v=4"></script>
 </body>
 </html>
