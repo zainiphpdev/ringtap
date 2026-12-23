@@ -1,4 +1,4 @@
-/* Ringtap marketing site. Values follow the landing page design system:
+/* Ringtap marketing site. Indigo matches the app (2026-12-22 redesign). Values follow the landing page design system:
    Tailwind type scale, spacing tokens 2 to 96px, Tailwind radii, flat backgrounds,
    one curve for motion, and only transform and opacity animated. */
 
@@ -18,11 +18,11 @@ html[data-theme="dark"] {
   --line: #313131;
   --text: #f5f5f5;
   --muted: #a3a3a3;
-  --muted-2: #737373;
-  --accent: #8b8bf2;
-  --accent-soft: rgba(125, 125, 240, 0.16);
-  --btn: #5b5bd6;
-  --btn-hover: #6c6ce5;
+  --muted-2: #858585;
+  --accent: #8e8cf7;
+  --accent-soft: rgba(142, 140, 247, 0.16);
+  --btn: #5b57e8;
+  --btn-hover: #6a66f0;
   --on-btn: #ffffff;
   --good: #4ade80;
   --good-soft: rgba(74, 222, 128, 0.14);
@@ -43,11 +43,11 @@ html[data-theme="light"] {
   --line: #e4e4e7;
   --text: #0a0a0a;
   --muted: #52525b;
-  --muted-2: #71717a;
-  --accent: #5b5bd6;
-  --accent-soft: #eeeefc;
-  --btn: #5b5bd6;
-  --btn-hover: #4c4cc0;
+  --muted-2: #6b6e76;
+  --accent: #4f46e5;
+  --accent-soft: #eef0fe;
+  --btn: #4f46e5;
+  --btn-hover: #4338ca;
   --on-btn: #ffffff;
   --good: #15803d;
   --good-soft: #dcfce7;
